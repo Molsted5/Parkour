@@ -16,6 +16,9 @@ public class PlayerMovement1 : MonoBehaviour
     public float groundDistance = 0.4f;
     public Vector3 velocity;
     public LayerMask groundMask;
+    public Transform cameraTransform;
+    public float mouseSensitivity = 2f;
+    private float xRotation = 0f;
 
     Vector3 wishDir;
     Vector3 slopeNormal;
@@ -26,6 +29,7 @@ public class PlayerMovement1 : MonoBehaviour
 
     void Start()
     {
+        Cursor.lockState = CursorLockMode.Locked;
         characterController = GetComponent<CharacterController>();
         groundCheck = transform.Find( "GroundCheck" );
     }
@@ -34,6 +38,16 @@ public class PlayerMovement1 : MonoBehaviour
     {
         //isGrounded = Physics.CheckSphere( groundCheck.position, groundDistance, groundMask );
         isGrounded = CheckGrounded();
+
+        float mouseX = Input.GetAxis( "Mouse X" ) * mouseSensitivity; // raw? 
+        float mouseY = Input.GetAxis( "Mouse Y" ) * mouseSensitivity;
+
+        xRotation -= mouseY;
+        xRotation = Mathf.Clamp( xRotation, -90, 90 );
+
+        // seperating the rotation of pitch and yaw helps to prevent gimbal lock
+        cameraTransform.localRotation = Quaternion.Euler( xRotation, 0, 0 ); // localRotation is used so it is possible to clamp
+        transform.Rotate( Vector3.up * mouseX );
 
         // returns -1, 0 or 1 for wasd
         float x = Input.GetAxisRaw( "Horizontal" );
@@ -75,7 +89,7 @@ public class PlayerMovement1 : MonoBehaviour
         currentVelocity += wishDir * addSpeed;
 
         // Jump
-        if( (Input.GetButtonDown( "Jump" ) || (Input.GetAxis( "Mouse ScrollWheel" ) < 0 ) ) && isGrounded ) {
+        if( (Input.GetButtonDown( "Jump" ) || (Input.GetAxis( "Mouse ScrollWheel" ) < 0 ) ) && isGrounded && !isJumping) {
             currentVelocity.y = Mathf.Sqrt( jumpHeight * -2f * gravity );
             StartCoroutine( JumpingCoroutine( 0.15f ) ); // The action of jumping
         }

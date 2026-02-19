@@ -861,7 +861,6 @@ GameObject:
   - component: {fileID: 464075850}
   - component: {fileID: 464075849}
   - component: {fileID: 464075848}
-  - component: {fileID: 464075847}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -884,20 +883,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1318385436}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &464075847
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 464075845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2224fd711d07eda40ad7a5f48d0fa861, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MouseLook
-  mouseSensitivity: 200
-  playerTransform: {fileID: 1318385436}
 --- !u!114 &464075848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3203,6 +3188,8 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 64
+  cameraTransform: {fileID: 464075846}
+  mouseSensitivity: 2
 --- !u!143 &1318385435
 CharacterController:
   m_ObjectHideFlags: 0
